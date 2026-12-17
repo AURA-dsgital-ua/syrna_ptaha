@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сирна Птаха — Крафтовий сир ручної роботи</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1zOxn82beuzNtYO38U7aH-2NWau5IH_Im">
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#FFFFFF',
+              text: '#3E181B',
+              cheese: '#FDE576',
+              amber: '#A6620E',
+              purple: '#6B2FA3',
+              purpleHover: '#582587',
+              line: '#EAE4DE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #3E181B;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Чистий вигляд логотипу без рамок, фреймів чи тіней */
+    .brand-logo {
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      display: block;
+    }
+
+    /* Делікатна прихована смуга прокрутки для мобільних табів */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Плавне відкриття панелі кошика */
+    .drawer-overlay {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Спокійний ховер для карток товарів */
+    .product-card {
+      border: 1px solid #EAE4DE;
+      transition: border-color 0.2s ease;
+    }
+    .product-card:hover {
+      border-color: #A6620E;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#3E181B] selection:bg-[#FDE576] selection:text-[#3E181B]">
+
+  <!-- 1. МІНІМАЛІСТИЧНА ЛИПКА ШАПКА -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#EAE4DE]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Логотип: чисто, без рамки/фрейму/контейнера -->
+      <a href="#" class="shrink-0 focus:outline-none" aria-label="Сирна Птаха — на головну">
+        <img
+          src="https://lh3.googleusercontent.com/d/1BLe0av1BDvPY3RZMrzVjHx7FSo79w7nd"
+          alt="Сирна Птаха"
+          class="brand-logo h-11 sm:h-12 w-auto object-contain"
+        >
+      </a>
+
+      <!-- Спокійна навігація (десктоп) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#3E181B]/85" aria-label="Головна навігація">
+        <a href="#catalog" class="hover:text-[#A6620E] transition-colors">Каталог</a>
+        <a href="#serving-idea" class="hover:text-[#A6620E] transition-colors">Ідея подачі</a>
+        <a href="#delivery" class="hover:text-[#A6620E] transition-colors">Доставка</a>
+        <a href="#about" class="hover:text-[#A6620E] transition-colors">Про майстерню</a>
+        <a href="#instagram" class="hover:text-[#A6620E] transition-colors">Instagram</a>
+      </nav>
+
+      <!-- Кнопка «Кошик» -->
+      <button
+        id="openCartBtn"
+        type="button"
+        class="inline-flex items-center gap-2.5 bg-[#6B2FA3] hover:bg-[#582587] text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-colors cursor-pointer shrink-0"
+        aria-label="Відкрити кошик замовлення"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+        </svg>
+        <span class="hidden sm:inline">Кошик</span>
+        <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#FDE576] text-[#3E181B] text-xs font-bold">0</span>
+      </button>
+    </div>
+
+    <!-- Мобільна навігація (спокійна стрічка без переносу) -->
+    <nav class="md:hidden border-t border-[#EAE4DE] px-4 py-2.5 flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-medium text-[#3E181B]/85" aria-label="Мобільна навігація">
+      <a href="#catalog" class="whitespace-nowrap hover:text-[#A6620E]">Каталог</a>
+      <a href="#serving-idea" class="whitespace-nowrap hover:text-[#A6620E]">Ідея подачі</a>
+      <a href="#delivery" class="whitespace-nowrap hover:text-[#A6620E]">Доставка</a>
+      <a href="#about" class="whitespace-nowrap hover:text-[#A6620E]">Про майстерню</a>
+      <a href="#instagram" class="whitespace-nowrap hover:text-[#A6620E]">Instagram</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO-СЕКЦІЯ -->
+    <section class="bg-white py-12 sm:py-16 lg:py-20 border-b border-[#EAE4DE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Текстовий блок -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-[#FDE576] text-[#3E181B] text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              <span>Майстерня крафтового сиру</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3E181B] leading-[1.15] tracking-tight">
+              Крафтовий сир ручної роботи
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#3E181B]/80 leading-relaxed max-w-xl">
+              Натуральні складники, чесний смак і дбайлива відправка Новою поштою по Україні. Оберіть сири у спокійному ритмі та сформуйте замовлення для Instagram Direct.
+            </p>
+
+            <!-- Кнопки дій -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#catalog"
+                class="inline-flex items-center justify-center bg-[#6B2FA3] hover:bg-[#582587] text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors"
+              >
+                Обрати сири
+              </a>
+              <a
+                href="https://www.instagram.com/syrna_ptaha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center border border-[#3E181B]/25 hover:border-[#A6620E] text-[#3E181B] hover:text-[#A6620E] font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors"
+              >
+                Перейти в Instagram
+              </a>
+            </div>
+
+            <!-- 3 спокійні «якорі» умов -->
+            <div class="pt-6 border-t border-[#EAE4DE] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#A6620E] mt-2 shrink-0"></span>
+                <span class="text-[#3E181B]/90 font-medium">Мінімальне замовлення — 300 грн</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#A6620E] mt-2 shrink-0"></span>
+                <span class="text-[#3E181B]/90 font-medium">Нова пошта — зазвичай 1 день</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#A6620E] mt-2 shrink-0"></span>
+                <span class="text-[#3E181B]/90 font-medium">Холодоелемент +50 грн за бажанням</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Фото сету «4 хіти» -->
+          <div class="lg:col-span-6">
+            <figure class="space-y-3">
+              <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] bg-white aspect-[4/3]">
+                <img
+                  src="https://lh3.googleusercontent.com/d/1D7iYOmekxDgktwQTHILIjcxNrN6Ay2nl"
+                  alt="Сет «4 хіти» від майстерні Сирна Птаха"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x600/FFFFFF/3E181B?text=Сет+4+хіти'"
+                >
+              </div>
+              <figcaption class="text-xs sm:text-sm text-[#3E181B]/65 text-right font-medium">
+                Сет «4 хіти» — знайомство зі смаками «Сирної Птахи»
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. КАТАЛОГ З МИТТЄВОЮ ФІЛЬТРАЦІЄЮ -->
+    <section id="catalog" class="bg-white py-16 sm:py-20 border-b border-[#EAE4DE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Заголовок секції -->
+        <div class="max-w-2xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#3E181B] tracking-tight mb-3">
+            Каталог сирів та смаколиків
+          </h2>
+          <p class="text-sm sm:text-base text-[#3E181B]/75 leading-relaxed">
+            Оберіть категорію або звузьте вибір за сенсорним профілем. Усі ціни та фасування вказані актуально.
+          </p>
+        </div>
+
+        <!-- Фільтри: Категорії + Сенсорні профілі -->
+        <div class="space-y-5 mb-10">
+          <!-- Фільтр за категоріями (таби) -->
+          <div class="flex flex-wrap items-center gap-2" id="categoryFilters" role="tablist" aria-label="Фільтр за категоріями">
+            <button type="button" data-category="all" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#3E181B] text-white">
+              Усі
+            </button>
+            <button type="button" data-category="soft" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B] hover:border-[#A6620E]">
+              Для смаження та м’які
+            </button>
+            <button type="button" data-category="aged" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B] hover:border-[#A6620E]">
+              Витримані та авторські
+            </button>
+            <button type="button" data-category="snacks" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B] hover:border-[#A6620E]">
+              Сирні смаколики
+            </button>
+            <button type="button" data-category="pairing" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B] hover:border-[#A6620E]">
+              До сиру
+            </button>
+          </div>
+
+          <!-- Фільтр за сенсорним профілем (чіпи) -->
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#EAE4DE]/70" id="profileFilters" aria-label="Фільтр за сенсорним профілем">
+            <span class="text-xs font-medium text-[#3E181B]/60 mr-1">Смаковий профіль:</span>
+            <button type="button" data-profile="all" class="prof-btn active px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-[#FDE576] text-[#3E181B]">
+              Усі смаки
+            </button>
+            <button type="button" data-profile="вершковість" class="prof-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B]/80 hover:border-[#A6620E]">
+              Вершковість
+            </button>
+            <button type="button" data-profile="витримка" class="prof-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B]/80 hover:border-[#A6620E]">
+              Витримка
+            </button>
+            <button type="button" data-profile="пряність" class="prof-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B]/80 hover:border-[#A6620E]">
+              Пряність
+            </button>
+            <button type="button" data-profile="солодкий контраст" class="prof-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B]/80 hover:border-[#A6620E]">
+              Солодкий контраст
+            </button>
+          </div>
+        </div>
+
+        <!-- Лічильник результатів -->
+        <div class="flex items-center justify-between mb-6 text-xs sm:text-sm text-[#3E181B]/65">
+          <span id="resultsCount">Показано: 19 позицій</span>
+          <button type="button" id="resetFiltersBtn" class="hidden text-[#6B2FA3] font-semibold hover:underline cursor-pointer">
+            Скинути фільтри
+          </button>
+        </div>
+
+        <!-- Сітка товарів -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Картки генеруються через JavaScript -->
+        </div>
+
+        <!-- Порожній стан -->
+        <div id="emptyState" class="hidden py-16 text-center border border-[#EAE4DE] rounded-2xl bg-white">
+          <p class="text-base font-semibold text-[#3E181B] mb-2">За обраними фільтрами позицій не знайдено</p>
+          <p class="text-sm text-[#3E181B]/70 mb-5">Спробуйте обрати інший смаковий профіль або категорію.</p>
+          <button type="button" id="emptyResetBtn" class="px-5 py-2.5 rounded-full bg-[#6B2FA3] text-white text-sm font-semibold hover:bg-[#582587] transition-colors cursor-pointer">
+            Показати весь асортимент
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. БЛОК «ІДЕЯ ДЛЯ ПОДАЧІ» (Халумі на пательні) -->
+    <section id="serving-idea" class="bg-white py-16 sm:py-20 border-b border-[#EAE4DE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] aspect-[4/3]">
+              <img
+                src="https://lh3.googleusercontent.com/d/1trf6IRroA4kVNmmRzSJiDxpbJi-QTtUs"
+                alt="Обсмажений халумі на пательні"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x600/FFFFFF/3E181B?text=Халумі+на+пательні'"
+              >
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#A6620E]">
+              Ідея для подачі
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#3E181B] leading-tight">
+              Халумі на сухій пательні за кілька хвилин
+            </h2>
+            <p class="text-sm sm:text-base text-[#3E181B]/80 leading-relaxed">
+              Наріжте халумі скибками та обсмажте на сухій розігрітій пательні по кілька хвилин з кожного боку до рум’яної золотистої скоринки. Сир тримає форму, а всередині стає м’яким і ніжним. Найкраще подавати одразу — з полуничним або сливовим конфітюром для контрастного поєднання.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                id="quickAddHalloumiBtn"
+                class="inline-flex items-center justify-center gap-2 bg-[#6B2FA3] hover:bg-[#582587] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors cursor-pointer"
+              >
+                <span>+ Додати Халумі (150 грн)</span>
+              </button>
+              <button
+                type="button"
+                id="goToPairingBtn"
+                class="inline-flex items-center justify-center border border-[#EAE4DE] hover:border-[#A6620E] text-[#3E181B] text-sm font-semibold px-6 py-3 rounded-full transition-colors cursor-pointer"
+              >
+                Перейти до розділу «До сиру»
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. БЛОК «ПАКУВАННЯ ТА ДОСТАВКА» -->
+    <section id="delivery" class="bg-white py-16 sm:py-20 border-b border-[#EAE4DE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-6">
+            <div>
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#A6620E] mb-2">
+                Умови замовлення
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-[#3E181B] leading-tight">
+                Пакування та доставка
+              </h2>
+            </div>
+
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3.5 pb-4 border-b border-[#EAE4DE]">
+                <span class="w-7 h-7 rounded-full bg-[#FDE576] text-[#3E181B] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <p class="font-semibold text-[#3E181B] text-sm sm:text-base">Мінімальне замовлення — 300 грн</p>
+                  <p class="text-xs sm:text-sm text-[#3E181B]/70 mt-0.5">У кошику автоматично перевіряється сума та залишок до мінімуму.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5 pb-4 border-b border-[#EAE4DE]">
+                <span class="w-7 h-7 rounded-full bg-[#FDE576] text-[#3E181B] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <p class="font-semibold text-[#3E181B] text-sm sm:text-base">Доставка Новою поштою по Україні</p>
+                  <p class="text-xs sm:text-sm text-[#3E181B]/70 mt-0.5">Термін доставки зазвичай становить 1 день.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5 pb-4 border-b border-[#EAE4DE]">
+                <span class="w-7 h-7 rounded-full bg-[#FDE576] text-[#3E181B] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <p class="font-semibold text-[#3E181B] text-sm sm:text-base">Холодоелемент і спеціальне пакування за бажанням — +50 грн</p>
+                  <p class="text-xs sm:text-sm text-[#3E181B]/70 mt-0.5">Опцію можна легко додати в кошику перед копіюванням тексту замовлення.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-[#FDE576] text-[#3E181B] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div>
+                  <p class="font-semibold text-[#3E181B] text-sm sm:text-base">Оформлення через приватні повідомлення в Instagram</p>
+                  <p class="text-xs sm:text-sm text-[#3E181B]/70 mt-0.5">Скопіюйте готовий список з кошика та надішліть у Direct <a href="https://www.instagram.com/syrna_ptaha/" target="_blank" rel="noopener noreferrer" class="text-[#6B2FA3] font-semibold hover:underline">@syrna_ptaha</a>.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] aspect-[4/3]">
+              <img
+                src="https://lh3.googleusercontent.com/d/1dx7CSOCYQrNDsXjbrDWsaWERQVJ6jtQF"
+                alt="Пакування та доставка сиру Сирна Птаха"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x600/FFFFFF/3E181B?text=Пакування+та+доставка'"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. БЛОК «ПРО МАЙСТЕРНЮ» -->
+    <section id="about" class="bg-white py-16 sm:py-20 border-b border-[#EAE4DE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] aspect-[4/3]">
+              <img
+                src="https://lh3.googleusercontent.com/d/1b0e3bGHJgcWTCj0H0dFqGhtdyyuh6krN"
+                alt="Майстерня крафтового сиру Сирна Птаха"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x600/FFFFFF/3E181B?text=Про+майстерню'"
+              >
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#A6620E]">
+              Про майстерню
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#3E181B] leading-tight">
+              «Сирна Птаха» — ручна робота та натуральні складники
+            </h2>
+            <p class="text-sm sm:text-base text-[#3E181B]/80 leading-relaxed">
+              «Сирна Птаха» — це майстерня крафтового сиру, де кожну головку сиру та смаколик готують вручну з натуральних складників.
+            </p>
+            <p class="text-sm sm:text-base text-[#3E181B]/80 leading-relaxed">
+              Майстерня бере участь у ярмарках та відправляє замовлення Новою поштою по всій Україні.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3">
+              <div class="border-l-2 border-[#A6620E] pl-3">
+                <p class="text-sm font-semibold text-[#3E181B]">Ручна робота</p>
+              </div>
+              <div class="border-l-2 border-[#A6620E] pl-3">
+                <p class="text-sm font-semibold text-[#3E181B]">Натуральні складники</p>
+              </div>
+              <div class="border-l-2 border-[#A6620E] pl-3">
+                <p class="text-sm font-semibold text-[#3E181B]">Доставка по Україні</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. БЛОК «INSTAGRAM» -->
+    <section id="instagram" class="bg-white py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-5">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#A6620E]">
+              Instagram
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#3E181B] leading-tight">
+              Стежте за майстернею в Instagram
+            </h2>
+            <p class="text-sm sm:text-base text-[#3E181B]/80 leading-relaxed">
+              У профілі <strong>@syrna_ptaha</strong> зручно стежити за новинами майстерні та оформлювати замовлення через приватні повідомлення.
+            </p>
+            <div class="pt-2">
+              <a
+                href="https://www.instagram.com/syrna_ptaha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 bg-[#6B2FA3] hover:bg-[#582587] text-white text-sm sm:text-base font-semibold px-7 py-3.5 rounded-full transition-colors"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <span>Перейти в Instagram @syrna_ptaha</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] aspect-[4/3]">
+              <img
+                src="https://lh3.googleusercontent.com/d/19KemGD8X19AP-PJeidPnHwvEKcHtudH0"
+                alt="Instagram @syrna_ptaha"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x600/FFFFFF/3E181B?text=@syrna_ptaha'"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. АКУРАТНИЙ ФУТЕР -->
+  <footer class="bg-white border-t border-[#EAE4DE] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <!-- Чистий логотип без рамок -->
+      <a href="#" aria-label="Сирна Птаха">
+        <img
+          src="https://lh3.googleusercontent.com/d/1BLe0av1BDvPY3RZMrzVjHx7FSo79w7nd"
+          alt="Сирна Птаха"
+          class="brand-logo h-10 w-auto object-contain"
+        >
+      </a>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-sm text-[#3E181B]/75">
+        <a
+          href="https://www.instagram.com/syrna_ptaha/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[#3E181B] hover:text-[#6B2FA3] transition-colors"
+        >
+          Instagram: @syrna_ptaha
+        </a>
+        <span class="hidden sm:inline text-[#EAE4DE]">|</span>
+        <span>Майстерня крафтового сиру</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. ІНТЕРАКТИВНА НОТАТКА / КОШИК ЗАМОВЛЕННЯ (DRAWER ПРАВОРУЧ) -->
+  <div id="cartDrawerRoot" class="fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+    <!-- Напівпрозорий фон -->
+    <div id="cartOverlay" class="drawer-overlay absolute inset-0 bg-[#3E181B]/40 opacity-0"></div>
+
+    <!-- Сама панель -->
+    <aside
+      id="cartPanel"
+      class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white border-l border-[#EAE4DE] flex flex-col translate-x-full"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartDrawerTitle"
+    >
+      <!-- Шапка кошика -->
+      <div class="px-5 py-4 border-b border-[#EAE4DE] flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="cartDrawerTitle" class="text-lg font-bold text-[#3E181B]">Ваше замовлення</h2>
+          <p class="text-xs text-[#3E181B]/65">Нотатка для Instagram Direct @syrna_ptaha</p>
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          class="p-2 rounded-full text-[#3E181B]/70 hover:text-[#3E181B] hover:bg-[#EAE4DE]/40 transition-colors cursor-pointer"
+          aria-label="Закрити кошик"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Прокручувана частина -->
+      <div class="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+        <!-- Прогрес-бар перевірки мінімального замовлення 300 грн -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium">
+            <span id="minOrderStatusText" class="text-[#3E181B]/85">До мінімального замовлення 300 грн залишилось 300 грн</span>
+            <span id="minOrderPercent" class="text-[#A6620E] font-semibold">0%</span>
+          </div>
+          <div class="w-full h-2 bg-[#EAE4DE]/60 rounded-full overflow-hidden">
+            <div id="minOrderBar" class="h-full bg-[#A6620E] rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Список товарів у кошику -->
+        <div id="cartItemsList" class="space-y-3">
+          <!-- Порожній стан кошика -->
+          <div class="py-10 text-center border border-dashed border-[#EAE4DE] rounded-xl">
+            <p class="text-sm font-medium text-[#3E181B]/75 mb-1">Кошик поки порожній</p>
+            <p class="text-xs text-[#3E181B]/55">Додайте сири або смаколики з каталогу</p>
+          </div>
+        </div>
+
+        <!-- Опція холодоелемента та спецпакування -->
+        <div class="pt-4 border-t border-[#EAE4DE]">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="coldPackCheckbox"
+              class="mt-1 w-4 h-4 accent-[#6B2FA3] rounded cursor-pointer"
+            >
+            <span class="text-sm text-[#3E181B]">
+              <span class="font-semibold">Додати холодоелемент і спецпакування</span>
+              <span class="block text-xs text-[#3E181B]/65 mt-0.5">+50 грн до суми замовлення (за бажанням)</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Коментар клієнта -->
+        <div class="space-y-1.5">
+          <label for="customerNoteInput" class="block text-xs font-semibold text-[#3E181B]">
+            Коментар або побажання (необов’язково)
+          </label>
+          <textarea
+            id="customerNoteInput"
+            rows="2"
+            placeholder="Наприклад: місто або номер відділення Нової пошти..."
+            class="w-full text-sm border border-[#EAE4DE] rounded-xl px-3.5 py-2.5 text-[#3E181B] placeholder:text-[#3E181B]/40 focus:outline-none focus:border-[#A6620E] resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Попередній перегляд готового тексту -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#3E181B]">Готовий текст для Instagram Direct</span>
+            <button type="button" id="clearCartBtn" class="text-xs text-[#3E181B]/55 hover:text-[#3E181B] underline cursor-pointer hidden">
+              Очистити
+            </button>
+          </div>
+          <textarea
+            id="orderPreviewText"
+            readonly
+            rows="5"
+            class="w-full text-xs leading-relaxed bg-[#FAF8F5] border border-[#EAE4DE] rounded-xl px-3.5 py-2.5 text-[#3E181B]/90 focus:outline-none resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Футер кошика (підсумок і кнопки) -->
+      <div class="px-5 py-4 border-t border-[#EAE4DE] bg-white space-y-3 shrink-0">
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-[#3E181B]/75">
+            <span>Товари</span>
+            <span id="subtotalAmount" class="font-medium text-[#3E181B]">0 грн</span>
+          </div>
+          <div id="coldPackRow" class="hidden flex justify-between text-[#3E181B]/75">
+            <span>Холодоелемент і пакування</span>
+            <span class="font-medium text-[#3E181B]">+50 грн</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#3E181B] pt-1.5 border-t border-[#EAE4DE]">
+            <span>Разом</span>
+            <span id="totalAmount">0 грн</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button
+            type="button"
+            id="copyOrderBtn"
+            class="w-full py-3 rounded-full bg-[#6B2FA3] hover:bg-[#582587] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            disabled
+          >
+            Скопіювати текст замовлення
+          </button>
+          <a
+            href="https://www.instagram.com/syrna_ptaha/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 rounded-full border border-[#3E181B]/25 hover:border-[#A6620E] text-[#3E181B] hover:text-[#A6620E] text-sm font-semibold text-center transition-colors"
+          >
+            Написати в Instagram Direct
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Компактне сповіщення (toast) замість alert() -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-[#3E181B] text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full opacity-0 pointer-events-none transition-opacity duration-200"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. АКТУАЛЬНИЙ АСОРТИМЕНТ ТА ДАНІ
+    // =========================================================================
+    const MIN_ORDER_AMOUNT = 300;
+    const COLD_PACK_PRICE = 50;
+
+    const products = [
+      // Категорія 1: Сири для смаження та м’які сири
+      {
+        id: 'halloumi',
+        category: 'soft',
+        categoryLabel: 'Для смаження та м’які',
+        name: 'Халумі',
+        weight: '300 г',
+        price: 150,
+        profiles: ['вершковість'],
+        image: 'https://lh3.googleusercontent.com/d/1yMyS3k9w5HQWW2mSx9nplamDsoMHalDG'
+      },
+      {
+        id: 'suluguni',
+        category: 'soft',
+        categoryLabel: 'Для смаження та м’які',
+        name: 'Сулугуні',
+        weight: '250 г',
+        price: 125,
+        profiles: ['вершковість'],
+        image: 'https://lh3.googleusercontent.com/d/1SAmVAD7x4_u7ZDvCPtQiUmvO3OpX-Psp'
+      },
+      {
+        id: 'feta-oil',
+        category: 'soft',
+        categoryLabel: 'Для смаження та м’які',
+        name: 'Фета по-грецьки в оливковій олії',
+        weight: '0,5 л',
+        price: 225,
+        profiles: ['вершковість', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1r33fpZtiCTW0tQo0wcnL2rnyteUp-Gho'
+      },
+      {
+        id: 'mozzarella-oil',
+        category: 'soft',
+        categoryLabel: 'Для смаження та м’які',
+        name: 'Моцарела в оливковій олії',
+        weight: '0,5 л',
+        price: 225,
+        profiles: ['вершковість'],
+        image: 'https://lh3.googleusercontent.com/d/1nm192gUnBqrPtuEYCrJXlr7oUypPxDcu'
+      },
+      {
+        id: 'saint-marcellin',
+        category: 'soft',
+        categoryLabel: 'Для смаження та м’які',
+        name: 'Сен-Марселен у білій плісняві',
+        weight: '1 упаковка',
+        price: 110,
+        profiles: ['вершковість', 'витримка'],
+        image: 'https://lh3.googleusercontent.com/d/1J1wmeO9vidy-mL6Qd9pSxn4BkoEzlKYd'
+      },
+      {
+        id: 'zefir',
+        category: 'soft',
+        categoryLabel: 'Для смаження та м’які',
+        name: '«Зефір», сир на кшталт камамбера',
+        weight: '200 г',
+        price: 140,
+        profiles: ['вершковість', 'витримка'],
+        image: 'https://lh3.googleusercontent.com/d/1JovIq90y5usgHhFKOYdrgDy2zMJ3HBHs'
+      },
+
+      // Категорія 2: Витримані та авторські сири
+      {
+        id: 'coffee-breakfast',
+        category: 'aged',
+        categoryLabel: 'Витримані та авторські',
+        name: '«Кавовий сніданок»',
+        weight: '250 г',
+        price: 187,
+        profiles: ['витримка', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1YX61IL2EJGiniGSnOIOvDiCfwHTsBPVd'
+      },
+      {
+        id: 'chernihiv-truffle',
+        category: 'aged',
+        categoryLabel: 'Витримані та авторські',
+        name: '«Чернігівський з трюфелем»',
+        weight: '250 г',
+        price: 200,
+        profiles: ['витримка', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/15pN_-lZUJV_AkMXn1p65F-zcGJxGcGx4'
+      },
+      {
+        id: 'apulia',
+        category: 'aged',
+        categoryLabel: 'Витримані та авторські',
+        name: '«Апулія» з рожевим перцем і шафраном',
+        weight: '250 г',
+        price: 187,
+        profiles: ['витримка', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1yQGq0vKjVasG1D6vjOp1mGnOv-y662_T'
+      },
+      {
+        id: 'matilda-pepper',
+        category: 'aged',
+        categoryLabel: 'Витримані та авторські',
+        name: '«Матильда» з рожевим перцем',
+        weight: '250 г',
+        price: 187,
+        profiles: ['витримка', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1cKEXs9bvBNzsV4vRG3xTmTkU8-sm79hT'
+      },
+      {
+        id: 'matilda-fenugreek',
+        category: 'aged',
+        categoryLabel: 'Витримані та авторські',
+        name: '«Матильда» з пажитником',
+        weight: '250 г',
+        price: 187,
+        profiles: ['витримка', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1WpcKOK_GzZ4anqb2KaPMs3QBYsIDkN1W'
+      },
+      {
+        id: 'cheese-pear',
+        category: 'aged',
+        categoryLabel: 'Витримані та авторські',
+        name: '«Сирна Грушка»',
+        weight: '250 г',
+        price: 150,
+        profiles: ['вершковість', 'витримка'],
+        image: 'https://lh3.googleusercontent.com/d/1Dca-h-KlRfPSf0a9xR9bKCvUshQyHgIG'
+      },
+
+      // Категорія 3: Сирні смаколики
+      {
+        id: 'beer-kurt',
+        category: 'snacks',
+        categoryLabel: 'Сирні смаколики',
+        name: 'Пивний курт',
+        weight: '1 упаковка',
+        price: 100,
+        profiles: ['витримка', 'пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1U6ZPJ4tTozakQwoH-Iyt8xoxYMbqT4Oq'
+      },
+      {
+        id: 'kolobok-paprika',
+        category: 'snacks',
+        categoryLabel: 'Сирні смаколики',
+        name: 'Сирний колобок у паприці',
+        weight: '1 шт.',
+        price: 75,
+        profiles: ['пряність'],
+        image: 'https://lh3.googleusercontent.com/d/1Pa_Saxl0d2B7ES10dsgY4JRVkg64BpSi'
+      },
+      {
+        id: 'kolobok-cocoa',
+        category: 'snacks',
+        categoryLabel: 'Сирні смаколики',
+        name: 'Сирний колобок у какао з пажитником',
+        weight: '1 шт.',
+        price: 75,
+        profiles: ['пряність', 'солодкий контраст'],
+        image: 'https://lh3.googleusercontent.com/d/1FeLWjEl80V34Qbf8ks6Nd3PKPB_xjltK'
+      },
+
+      // Категорія 4: До сиру
+      {
+        id: 'strawberry-confiture',
+        category: 'pairing',
+        categoryLabel: 'До сиру',
+        name: 'Конфітюр полуничний',
+        weight: '200 мл',
+        price: 110,
+        profiles: ['солодкий контраст'],
+        image: 'https://lh3.googleusercontent.com/d/1502spc6dVsozZM3hTLTS8P_xKs76cP5t'
+      },
+      {
+        id: 'plum-confiture',
+        category: 'pairing',
+        categoryLabel: 'До сиру',
+        name: 'Конфітюр зі сливи',
+        weight: '200 мл',
+        price: 110,
+        profiles: ['солодкий контраст'],
+        image: 'https://lh3.googleusercontent.com/d/15D3YaLIStnNOHMtJSo2LKU4DSbsJXNL6'
+      },
+      {
+        id: 'condensed-milk',
+        category: 'pairing',
+        categoryLabel: 'До сиру',
+        name: 'Згущене молоко',
+        weight: '200 мл',
+        price: 110,
+        profiles: ['вершковість', 'солодкий контраст'],
+        image: 'https://lh3.googleusercontent.com/d/1YT5PjpRX3z1Mujn7Gqd0MEMBCdLiUEBV'
+      },
+      {
+        id: 'ghee',
+        category: 'pairing',
+        categoryLabel: 'До сиру',
+        name: 'Масло гхі 99%',
+        weight: '200 мл',
+        price: 170,
+        profiles: ['вершковість'],
+        image: 'https://lh3.googleusercontent.com/d/1ZZ0YlOGCCbbo54Vx4tHnd0iFo2bc7PVE'
+      }
+    ];
+
+    // =========================================================================
+    // 2. СТАН ДОДАТКУ
+    // =========================================================================
+    const state = {
+      activeCategory: 'all',
+      activeProfile: 'all',
+      cart: {}, // { productId: quantity }
+      coldPack: false,
+      customerNote: ''
+    };
+
+    // Посилання на DOM-елементи
+    const catalogGrid = document.getElementById('catalogGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+    const cartDrawerRoot = document.getElementById('cartDrawerRoot');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartPanel = document.getElementById('cartPanel');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+
+    const cartItemsList = document.getElementById('cartItemsList');
+    const coldPackCheckbox = document.getElementById('coldPackCheckbox');
+    const coldPackRow = document.getElementById('coldPackRow');
+    const customerNoteInput = document.getElementById('customerNoteInput');
+    const orderPreviewText = document.getElementById('orderPreviewText');
+    const subtotalAmount = document.getElementById('subtotalAmount');
+    const totalAmount = document.getElementById('totalAmount');
+    const copyOrderBtn = document.getElementById('copyOrderBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+
+    const minOrderStatusText = document.getElementById('minOrderStatusText');
+    const minOrderPercent = document.getElementById('minOrderPercent');
+    const minOrderBar = document.getElementById('minOrderBar');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 3. РЕНДЕР КАТАЛОГУ ТА ФІЛЬТРАЦІЯ
+    // =========================================================================
+    function getFilteredProducts() {
+      return products.filter(p => {
+        const matchCat = state.activeCategory === 'all' || p.category === state.activeCategory;
+        const matchProf = state.activeProfile === 'all' || p.profiles.includes(state.activeProfile);
+        return matchCat && matchProf;
+      });
+    }
+
+    function pluralizeItems(n) {
+      if (n % 10 === 1 && n % 100 !== 11) return 'позиція';
+      if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return 'позиції';
+      return 'позицій';
+    }
+
+    function renderCatalog() {
+      const filtered = getFilteredProducts();
+      resultsCount.textContent = `Показано: ${filtered.length} ${pluralizeItems(filtered.length)}`;
+
+      const isFiltered = state.activeCategory !== 'all' || state.activeProfile !== 'all';
+      resetFiltersBtn.classList.toggle('hidden', !isFiltered);
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      catalogGrid.innerHTML = filtered.map(product => {
+        const qty = state.cart[product.id] || 0;
+        const profileTags = product.profiles
+          .map(pr => `<span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FDE576]/45 text-[#3E181B] text-[11px] font-medium capitalize">${pr}</span>`)
+          .join('');
+
+        const actionHtml = qty > 0
+          ? `<div class="inline-flex items-center gap-2 bg-[#6B2FA3] text-white rounded-full px-1.5 py-1">
+               <button type="button" data-action="dec" data-id="${product.id}" class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-sm cursor-pointer" aria-label="Зменшити кількість">−</button>
+               <span class="min-w-[18px] text-center text-sm font-semibold">${qty}</span>
+               <button type="button" data-action="inc" data-id="${product.id}" class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-sm cursor-pointer" aria-label="Збільшити кількість">+</button>
+             </div>`
+          : `<button type="button" data-action="add" data-id="${product.id}" class="px-4 py-2 rounded-full bg-[#6B2FA3] hover:bg-[#582587] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+               + До замовлення
+             </button>`;
+
+        return `
+          <article class="product-card bg-white rounded-2xl overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-white border-b border-[#EAE4DE]/60">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x450/FFFFFF/3E181B?text=Сирна+Птаха'"
+              >
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                ${profileTags}
+              </div>
+              <h3 class="text-base font-semibold text-[#3E181B] leading-snug mb-1">
+                ${product.name}
+              </h3>
+              <p class="text-xs font-medium text-[#3E181B]/60 mb-4">
+                Фасування: ${product.weight}
+              </p>
+              <div class="mt-auto pt-3 border-t border-[#EAE4DE]/70 flex items-center justify-between gap-3">
+                <span class="text-lg font-bold text-[#3E181B]">${product.price} грн</span>
+                ${actionHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isActive = btn.dataset.category === state.activeCategory;
+        btn.className = isActive
+          ? 'cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#3E181B] text-white'
+          : 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B] hover:border-[#A6620E]';
+      });
+
+      document.querySelectorAll('.prof-btn').forEach(btn => {
+        const isActive = btn.dataset.profile === state.activeProfile;
+        btn.className = isActive
+          ? 'prof-btn active px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-[#FDE576] text-[#3E181B]'
+          : 'prof-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border border-[#EAE4DE] text-[#3E181B]/80 hover:border-[#A6620E]';
+      });
+    }
+
+    // Обробники фільтрів
+    document.getElementById('categoryFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      state.activeCategory = btn.dataset.category;
+      updateFilterButtons();
+      renderCatalog();
+    });
+
+    document.getElementById('profileFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.prof-btn');
+      if (!btn) return;
+      state.activeProfile = btn.dataset.profile;
+      updateFilterButtons();
+      renderCatalog();
+    });
+
+    function resetFilters() {
+      state.activeCategory = 'all';
+      state.activeProfile = 'all';
+      updateFilterButtons();
+      renderCatalog();
+    }
+
+    resetFiltersBtn.addEventListener('click', resetFilters);
+    emptyResetBtn.addEventListener('click', resetFilters);
+
+    // Делегування кліків по картках каталогу
+    catalogGrid.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+
+      if (action === 'add' || action === 'inc') {
+        state.cart[id] = (state.cart[id] || 0) + 1;
+        if (action === 'add') {
+          const item = products.find(p => p.id === id);
+          if (item) showToast(`Додано: ${item.name}`);
+        }
+      } else if (action === 'dec') {
+        if (state.cart[id] > 1) {
+          state.cart[id] -= 1;
+        } else {
+          delete state.cart[id];
+        }
+      }
+      renderCatalog();
+      renderCart();
+    });
+
+    // =========================================================================
+    // 4. КОШИК / НОТАТКА ЗАМОВЛЕННЯ
+    // =========================================================================
+    function openCart() {
+      cartDrawerRoot.classList.remove('pointer-events-none');
+      cartDrawerRoot.setAttribute('aria-hidden', 'false');
+      cartOverlay.classList.remove('opacity-0');
+      cartOverlay.classList.add('opacity-100');
+      cartPanel.classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove('opacity-100');
+      cartOverlay.classList.add('opacity-0');
+      cartPanel.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartDrawerRoot.classList.add('pointer-events-none');
+        cartDrawerRoot.setAttribute('aria-hidden', 'true');
+      }, 280);
+      document.body.style.overflow = '';
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && cartDrawerRoot.getAttribute('aria-hidden') === 'false') {
+        closeCart();
+      }
+    });
+
+    function buildOrderText(items, subtotal, total) {
+      if (items.length === 0) {
+        return 'Додайте товари з каталогу, щоб сформувати текст замовлення для Instagram Direct @syrna_ptaha.';
+      }
+      const lines = ['Вітаю! Хочу оформити замовлення у «Сирній Птасі»:', ''];
+      items.forEach(({ product, qty }) => {
+        lines.push(`• ${product.name} (${product.weight}) × ${qty} = ${product.price * qty} грн`);
+      });
+      if (state.coldPack) {
+        lines.push(`• Холодоелемент і спецпакування = +${COLD_PACK_PRICE} грн`);
+      }
+      lines.push('');
+      lines.push(`Разом: ${total} грн`);
+      if (subtotal < MIN_ORDER_AMOUNT) {
+        lines.push(`(До мінімального замовлення ${MIN_ORDER_AMOUNT} грн залишилось ${MIN_ORDER_AMOUNT - subtotal} грн)`);
+      }
+      if (state.customerNote.trim()) {
+        lines.push('');
+        lines.push(`Коментар: ${state.customerNote.trim()}`);
+      }
+      return lines.join('\n');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(state.cart)
+        .map(([id, qty]) => ({ product: products.find(p => p.id === id), qty }))
+        .filter(item => item.product && item.qty > 0);
+
+      const totalCount = entries.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+      const packFee = entries.length > 0 && state.coldPack ? COLD_PACK_PRICE : 0;
+      const total = subtotal + packFee;
+
+      cartCountBadge.textContent = totalCount;
+      clearCartBtn.classList.toggle('hidden', entries.length === 0);
+      copyOrderBtn.disabled = entries.length === 0;
+      coldPackRow.classList.toggle('hidden', !state.coldPack || entries.length === 0);
+
+      subtotalAmount.textContent = `${subtotal} грн`;
+      totalAmount.textContent = `${total} грн`;
+
+      // Прогрес-бар мінімального замовлення 300 грн
+      const progress = Math.min(100, Math.round((subtotal / MIN_ORDER_AMOUNT) * 100));
+      minOrderBar.style.width = `${progress}%`;
+      minOrderPercent.textContent = `${progress}%`;
+      if (subtotal >= MIN_ORDER_AMOUNT) {
+        minOrderBar.classList.remove('bg-[#A6620E]');
+        minOrderBar.classList.add('bg-[#6B2FA3]');
+        minOrderStatusText.textContent = 'Мінімальне замовлення 300 грн досягнуто';
+      } else {
+        minOrderBar.classList.add('bg-[#A6620E]');
+        minOrderBar.classList.remove('bg-[#6B2FA3]');
+        minOrderStatusText.textContent = `До мінімального замовлення 300 грн залишилось ${MIN_ORDER_AMOUNT - subtotal} грн`;
+      }
+
+      // Список товарів
+      if (entries.length === 0) {
+        cartItemsList.innerHTML = `
+          <div class="py-10 text-center border border-dashed border-[#EAE4DE] rounded-xl">
+            <p class="text-sm font-medium text-[#3E181B]/75 mb-1">Кошик поки порожній</p>
+            <p class="text-xs text-[#3E181B]/55">Додайте сири або смаколики з каталогу</p>
+          </div>
+        `;
+      } else {
+        cartItemsList.innerHTML = entries.map(({ product, qty }) => `
+          <div class="flex items-start justify-between gap-3 p-3 rounded-xl border border-[#EAE4DE] bg-white">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold text-[#3E181B] leading-snug">${product.name}</p>
+              <p class="text-xs text-[#3E181B]/60 mt-0.5">${product.weight} · ${product.price} грн</p>
+              <div class="flex items-center gap-2 mt-2.5">
+                <button type="button" data-cart-action="dec" data-id="${product.id}" class="w-7 h-7 rounded-full border border-[#EAE4DE] hover:border-[#A6620E] text-[#3E181B] flex items-center justify-center text-sm font-semibold cursor-pointer">−</button>
+                <span class="min-w-[18px] text-center text-sm font-semibold">${qty}</span>
+                <button type="button" data-cart-action="inc" data-id="${product.id}" class="w-7 h-7 rounded-full border border-[#EAE4DE] hover:border-[#A6620E] text-[#3E181B] flex items-center justify-center text-sm font-semibold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="flex flex-col items-end justify-between self-stretch shrink-0">
+              <span class="text-sm font-bold text-[#3E181B]">${product.price * qty} грн</span>
+              <button type="button" data-cart-action="remove" data-id="${product.id}" class="text-xs text-[#3E181B]/45 hover:text-[#3E181B] cursor-pointer" aria-label="Видалити позицію">
+                Видалити
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      orderPreviewText.value = buildOrderText(entries, subtotal, total);
+    }
+
+    cartItemsList.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cart-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.cartAction;
+      if (action === 'inc') {
+        state.cart[id] = (state.cart[id] || 0) + 1;
+      } else if (action === 'dec') {
+        if (state.cart[id] > 1) state.cart[id] -= 1;
+        else delete state.cart[id];
+      } else if (action === 'remove') {
+        delete state.cart[id];
+      }
+      renderCatalog();
+      renderCart();
+    });
+
+    coldPackCheckbox.addEventListener('change', () => {
+      state.coldPack = coldPackCheckbox.checked;
+      renderCart();
+    });
+
+    customerNoteInput.addEventListener('input', () => {
+      state.customerNote = customerNoteInput.value;
+      renderCart();
+    });
+
+    clearCartBtn.addEventListener('click', () => {
+      state.cart = {};
+      renderCatalog();
+      renderCart();
+      showToast('Кошик очищено');
+    });
+
+    // Надійне копіювання через execCommand для сумісності з iFrame
+    copyOrderBtn.addEventListener('click', () => {
+      orderPreviewText.select();
+      orderPreviewText.setSelectionRange(0, 99999);
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      if (copied) {
+        const originalText = copyOrderBtn.textContent;
+        copyOrderBtn.textContent = 'Скопійовано!';
+        showToast('Текст замовлення скопійовано');
+        setTimeout(() => {
+          copyOrderBtn.textContent = originalText;
+        }, 1800);
+      } else {
+        showToast('Виділіть текст вручну та натисніть Копіювати');
+      }
+      window.getSelection().removeAllRanges();
+    });
+
+    // Швидкі кнопки з блоку «Ідея для подачі»
+    document.getElementById('quickAddHalloumiBtn').addEventListener('click', () => {
+      state.cart['halloumi'] = (state.cart['halloumi'] || 0) + 1;
+      renderCatalog();
+      renderCart();
+      showToast('Додано: Халумі');
+      openCart();
+    });
+
+    document.getElementById('goToPairingBtn').addEventListener('click', () => {
+      state.activeCategory = 'pairing';
+      state.activeProfile = 'all';
+      updateFilterButtons();
+      renderCatalog();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Початковий рендер
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
