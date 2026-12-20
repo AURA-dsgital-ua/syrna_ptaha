@@ -80,6 +80,13 @@
       border-color: #A6620E;
     }
 
+    /* Плавне розмиття фону модального вікна товару */
+    #productModalOverlay {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.2s ease;
+    }
+
     /* Плавна поява лайтбоксу та модалки (без слайдера) */
     .fade-modal {
       transition: opacity 0.2s ease;
@@ -232,7 +239,7 @@
       </div>
     </section>
 
-    <!-- 3. КАТАЛОГ З МИТТЄВОЮ ФІЛЬТРАЦІЄЮ ТА 2 КОЛОНКАМИ НА МОБІЛЬНОМУ -->
+    <!-- 3. КАТАЛОГ З МИТТЄВОЮ ФІЛЬТРАЦІЄЮ ТА 6 КОЛОНКАМИ НА ДЕСКТОПІ -->
     <section id="catalog" class="bg-white py-12 sm:py-20 border-b border-[#EAE4DE]">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <!-- Заголовок секції -->
@@ -262,8 +269,8 @@
           </button>
         </div>
 
-        <!-- Сітка товарів: 2 колонки мобільний, 3 планшет, 4 десктоп -->
-        <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <!-- Сітка товарів: 2 колонки мобільний, 3 планшет, 6 десктоп -->
+        <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-3.5">
           <!-- Картки генеруються через JavaScript -->
         </div>
 
@@ -374,7 +381,7 @@
           <div class="lg:col-span-6 order-1 lg:order-2">
             <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] aspect-[4/3] cursor-zoom-in lightbox-trigger" data-lightbox-src="https://lh3.googleusercontent.com/d/1dx7CSOCYQrNDsXjbrDWsaWERQVJ6jtQF" data-lightbox-alt="Пакування та доставка сиру Сирна Птаха">
               <img
-                src="https://lh3.googleusercontent.com/d/1dx7CSOCYQrNDsXjbrDWsaWERQVJ6jtQF"
+                src="https://lh3.googleusercontent.com/d/16dpPGXTstlPqTyPHbc5WIL_EX_RGuxHd"
                 alt="Пакування та доставка сиру Сирна Птаха"
                 class="w-full h-full object-cover"
                 loading="lazy"
@@ -465,7 +472,7 @@
           <div class="lg:col-span-6 order-1 lg:order-2">
             <div class="overflow-hidden rounded-2xl border border-[#EAE4DE] aspect-[4/3] cursor-zoom-in lightbox-trigger" data-lightbox-src="https://lh3.googleusercontent.com/d/1W-Zz1bt5mPzfaLq6K8AOzVVrR6vJ_sxR" data-lightbox-alt="Instagram @syrna_ptaha">
               <img
-                src="https://lh3.googleusercontent.com/d/1W-Zz1bt5mPzfaLq6K8AOzVVrR6vJ_sxR"
+                src="https://lh3.googleusercontent.com/d/1v4OPeLiC0jtjjNnHI7JltWXy7-surjuz"
                 alt="Instagram @syrna_ptaha"
                 class="w-full h-full object-cover"
                 loading="lazy"
@@ -506,7 +513,7 @@
 
   <!-- 9. МОДАЛЬНЕ ВІКНО КАРТКИ ТОВАРУ -->
   <div id="productModalRoot" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
-    <div id="productModalOverlay" class="absolute inset-0 bg-[#3E181B]/50"></div>
+    <div id="productModalOverlay" class="absolute inset-0 bg-[#3E181B]/45 backdrop-blur-md opacity-0"></div>
     <div class="relative bg-white rounded-2xl border border-[#EAE4DE] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl z-10">
       <button
         id="closeProductModalBtn"
@@ -1118,22 +1125,22 @@
       catalogGrid.innerHTML = filtered.map(product => {
         const qty = state.cart[product.id] || 0;
         const profileTags = product.profiles
-          .map(pr => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#FDE576]/45 text-[#3E181B] text-[10px] sm:text-[11px] font-medium capitalize">${pr}</span>`)
+          .map(pr => `<span class="inline-block px-1.5 py-0.5 rounded-full bg-[#FDE576]/45 text-[#3E181B] text-[9px] lg:text-[10px] font-medium capitalize">${pr}</span>`)
           .join('');
 
         const actionHtml = qty > 0
-          ? `<div class="inline-flex items-center gap-1 sm:gap-1.5 bg-[#6B2FA3] text-white rounded-full px-1 py-0.5 shrink-0" data-stop-card="true">
-               <button type="button" data-action="dec" data-id="${product.id}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs sm:text-sm cursor-pointer" aria-label="Зменшити кількість">−</button>
-               <span class="min-w-[14px] text-center text-xs sm:text-sm font-semibold">${qty}</span>
-               <button type="button" data-action="inc" data-id="${product.id}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs sm:text-sm cursor-pointer" aria-label="Збільшити кількість">+</button>
+          ? `<div class="inline-flex items-center gap-1 bg-[#6B2FA3] text-white rounded-full px-1 py-0.5 shrink-0" data-stop-card="true">
+               <button type="button" data-action="dec" data-id="${product.id}" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs cursor-pointer" aria-label="Зменшити кількість">−</button>
+               <span class="min-w-[14px] text-center text-xs font-semibold">${qty}</span>
+               <button type="button" data-action="inc" data-id="${product.id}" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center font-bold text-xs cursor-pointer" aria-label="Збільшити кількість">+</button>
              </div>`
-          : `<button type="button" data-action="add" data-id="${product.id}" data-stop-card="true" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#6B2FA3] hover:bg-[#582587] text-white text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          : `<button type="button" data-action="add" data-id="${product.id}" data-stop-card="true" class="px-2.5 py-1.5 rounded-full bg-[#6B2FA3] hover:bg-[#582587] text-white text-[10px] lg:text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0">
                + Додати
              </button>`;
 
         return `
           <article class="product-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-card-id="${product.id}">
-            <div class="aspect-square sm:aspect-[4/3] overflow-hidden bg-white border-b border-[#EAE4DE]/60">
+            <div class="aspect-square overflow-hidden bg-white border-b border-[#EAE4DE]/60">
               <img
                 src="${product.image}"
                 alt="${product.name}"
@@ -1142,18 +1149,18 @@
                 onerror="this.src='https://placehold.co/600x450/FFFFFF/3E181B?text=Сирна+Птаха'"
               >
             </div>
-            <div class="p-2.5 sm:p-4 flex-1 flex flex-col">
-              <div class="flex flex-wrap gap-1 mb-1.5 sm:mb-2">
+            <div class="p-2.5 lg:p-3 flex-1 flex flex-col">
+              <div class="flex flex-wrap gap-1 mb-1.5">
                 ${profileTags}
               </div>
-              <h3 class="text-[13px] sm:text-[15px] font-semibold text-[#3E181B] leading-snug mb-0.5 sm:mb-1">
+              <h3 class="text-[12px] lg:text-[13px] font-semibold text-[#3E181B] leading-snug mb-0.5">
                 ${product.name}
               </h3>
-              <p class="text-[11px] sm:text-xs font-medium text-[#3E181B]/60 mb-2.5 sm:mb-3">
+              <p class="text-[10px] lg:text-[11px] font-medium text-[#3E181B]/60 mb-2">
                 ${product.weight}
               </p>
-              <div class="mt-auto pt-2 sm:pt-3 border-t border-[#EAE4DE]/70 flex items-center justify-between gap-1.5">
-                <span class="text-sm sm:text-base font-bold text-[#3E181B] whitespace-nowrap">${product.price} грн</span>
+              <div class="mt-auto pt-2 border-t border-[#EAE4DE]/70 flex items-center justify-between gap-1">
+                <span class="text-xs lg:text-sm font-bold text-[#3E181B] whitespace-nowrap">${product.price} грн</span>
                 ${actionHtml}
               </div>
             </div>
@@ -1189,7 +1196,6 @@
     emptyResetBtn.addEventListener('click', resetFilters);
 
     catalogGrid.addEventListener('click', e => {
-      // 1. Клік по кнопці швидкого додавання або лічильнику
       const actionBtn = e.target.closest('button[data-action]');
       if (actionBtn) {
         e.stopPropagation();
@@ -1210,7 +1216,6 @@
         return;
       }
 
-      // 2. Клік по будь-якій частині картки (включно з фото) -> відкриття модалки товару
       const card = e.target.closest('article[data-card-id]');
       if (card) {
         openProductModal(card.dataset.cardId);
@@ -1218,7 +1223,7 @@
     });
 
     // =========================================================================
-    // 5. МОДАЛЬНЕ ВІКНО ТОВАРУ
+    // 5. МОДАЛЬНЕ ВІКНО ТОВАРУ (З РОЗМИТТЯМ ФОНУ)
     // =========================================================================
     function openProductModal(productId) {
       const product = products.find(p => p.id === productId);
@@ -1241,14 +1246,22 @@
         .join('');
 
       productModalRoot.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        productModalOverlay.classList.remove('opacity-0');
+        productModalOverlay.classList.add('opacity-100');
+      });
       document.body.style.overflow = 'hidden';
     }
 
     function closeProductModal() {
-      productModalRoot.classList.add('hidden');
-      if (cartDrawerRoot.getAttribute('aria-hidden') === 'true' && lightboxRoot.classList.contains('hidden')) {
-        document.body.style.overflow = '';
-      }
+      productModalOverlay.classList.remove('opacity-100');
+      productModalOverlay.classList.add('opacity-0');
+      setTimeout(() => {
+        productModalRoot.classList.add('hidden');
+        if (cartDrawerRoot.getAttribute('aria-hidden') === 'true' && lightboxRoot.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }, 180);
     }
 
     closeProductModalBtn.addEventListener('click', closeProductModal);
